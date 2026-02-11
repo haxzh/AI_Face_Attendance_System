@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import API from "../services/api";
 import "./Auth.css";
 
-function AdminLogin({ onLogin, onBack }) {
+function AdminLogin({ onLogin, onBack, onForgotPassword }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -25,8 +25,17 @@ function AdminLogin({ onLogin, onBack }) {
         password,
       });
 
-      localStorage.setItem("admin", JSON.stringify(res.data));
-      onLogin(res.data);
+      // Store admin data
+      const adminData = {
+        id: res.data.id,
+        username: res.data.username,
+        email: res.data.email,
+        is_staff: res.data.is_staff,
+        is_superuser: res.data.is_superuser
+      };
+      
+      localStorage.setItem("admin", JSON.stringify(adminData));
+      onLogin(adminData);
     } catch (err) {
       setError(
         err.response?.data?.error || "Login failed. Please check your credentials."
@@ -73,6 +82,12 @@ function AdminLogin({ onLogin, onBack }) {
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
+
+        <div className="auth-links">
+          <span onClick={onForgotPassword} className="link">
+            Forgot Password?
+          </span>
+        </div>
 
         <button className="btn btn-secondary" onClick={onBack} disabled={loading}>
           Back to Role Selection

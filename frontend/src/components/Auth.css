@@ -158,6 +158,65 @@
   font-weight: 600;
 }
 
+.auth-links {
+  text-align: center;
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+.auth-links .link {
+  color: #667eea;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.auth-links .link:hover {
+  color: #5568d3;
+  text-decoration: underline;
+}
+
+.auth-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.auth-card h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.auth-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 10px;
+  background-color: #667eea;
+  color: white;
+}
+
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-button:hover:not(:disabled) {
+  background-color: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
 /* Role Selection */
 .role-select {
   text-align: center;

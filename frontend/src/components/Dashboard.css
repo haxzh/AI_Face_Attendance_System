@@ -402,3 +402,9 @@
     width: 100%;
   }
 }
+/* Monitoring Section */
+.monitoring-section {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}

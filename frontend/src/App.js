@@ -3,10 +3,12 @@ import StudentLogin from "./components/StudentLogin";
 import AdminLogin from "./components/AdminLogin";
 import AdminDashboard from "./components/AdminDashboard";
 import StudentDashboard from "./components/StudentDashboard";
+import AdminForgotPassword from "./components/AdminForgotPassword";
+import StudentForgotPassword from "./components/StudentForgotPassword";
 import "./App.css";
 
 function App() {
-  const [authMode, setAuthMode] = useState("role-select"); // role-select, student-login, admin-login, student-dash, admin-dash
+  const [authMode, setAuthMode] = useState("role-select"); // role-select, student-login, admin-login, student-dash, admin-dash, admin-forgot-password, student-forgot-password
   const [student, setStudent] = useState(() => {
     const saved = localStorage.getItem("student");
     return saved ? JSON.parse(saved) : null;
@@ -84,6 +86,7 @@ function App() {
       <StudentLogin
         onLogin={handleStudentLogin}
         onBack={() => setAuthMode("role-select")}
+        onForgotPassword={() => setAuthMode("student-forgot-password")}
       />
     );
   }
@@ -94,6 +97,7 @@ function App() {
       <AdminLogin
         onLogin={handleAdminLogin}
         onBack={() => setAuthMode("role-select")}
+        onForgotPassword={() => setAuthMode("admin-forgot-password")}
       />
     );
   }
@@ -114,6 +118,26 @@ function App() {
       <AdminDashboard
         admin={admin}
         onLogout={() => handleLogout("admin")}
+      />
+    );
+  }
+
+  // Admin Forgot Password
+  if (authMode === "admin-forgot-password") {
+    return (
+      <AdminForgotPassword
+        onBack={() => setAuthMode("admin-login")}
+        onSuccess={() => setAuthMode("admin-login")}
+      />
+    );
+  }
+
+  // Student Forgot Password
+  if (authMode === "student-forgot-password") {
+    return (
+      <StudentForgotPassword
+        onBack={() => setAuthMode("student-login")}
+        onSuccess={() => setAuthMode("student-login")}
       />
     );
   }

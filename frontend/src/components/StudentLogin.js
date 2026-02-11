@@ -2,11 +2,12 @@ import React, { useState } from "react";
 import API from "../services/api";
 import "./Auth.css";
 
-function StudentLogin({ onLogin, onBack }) {
+function StudentLogin({ onLogin, onBack, onForgotPassword }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -25,8 +26,17 @@ function StudentLogin({ onLogin, onBack }) {
         password,
       });
 
-      localStorage.setItem("student", JSON.stringify(res.data));
-      onLogin(res.data);
+      // Store student data
+      const studentData = {
+        id: res.data.id,
+        student_id: res.data.student_id,
+        username: res.data.username,
+        name: res.data.name,
+        email: res.data.email
+      };
+      
+      localStorage.setItem("student", JSON.stringify(studentData));
+      onLogin(studentData);
     } catch (err) {
       setError(err.response?.data?.error || "Login failed. Please try again.");
     } finally {
@@ -71,6 +81,12 @@ function StudentLogin({ onLogin, onBack }) {
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
+
+        <div className="auth-links">
+          <span onClick={onForgotPassword} className="link">
+            Forgot Password?
+          </span>
+        </div>
 
         <button className="btn btn-secondary" onClick={onBack} disabled={loading}>
           Back to Role Selection

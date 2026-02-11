@@ -67,7 +67,7 @@ function StudentDashboard({ student, onLogout }) {
       const imageData = canvas.toDataURL("image/jpeg", 0.9);
 
       const res = await API.post("attendance/mark/", {
-        student_id: student.student_id,
+        student_id: student.id,
         image: imageData,
       });
 
@@ -95,7 +95,7 @@ function StudentDashboard({ student, onLogout }) {
     setHistoryLoading(true);
     try {
       const res = await API.get(
-        `attendance/student/${student.student_id}/history/`
+        `attendance/student/${student.id}/history/`
       );
       setHistory(res.data);
     } catch (err) {
