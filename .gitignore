@@ -16,6 +16,8 @@ venv.bak/
 dist/
 build/
 *.egg
+*.whl
+
 
 # Django specific
 *.log
